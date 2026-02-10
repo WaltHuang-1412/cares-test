@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install:*)",
+      "Bash(node:*)",
+      "Bash(start \"c:\\\\Users\\\\walter.huang\\\\Documents\\\\github\\\\cares-test\\\\docs\\\\b-all-induction-form.html\")",
+      "Bash(cmd /c start \"\" \"c:\\\\Users\\\\walter.huang\\\\Documents\\\\github\\\\cares-test\\\\docs\\\\b-all-induction-form.html\")",
+      "Bash(explorer \"c:\\\\Users\\\\walter.huang\\\\Documents\\\\github\\\\cares-test\\\\docs\\\\b-all-induction-form.html\")",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "Bash(npm --version:*)",
+      "Bash(choco:*)",
+      "Bash(uipro init:*)",
+      "Bash(cmd /c start \"\" \"C:\\\\Users\\\\walter.huang\\\\Documents\\\\github\\\\cares-test\\\\docs\\\\1_2021_B-ALL_21天以前-form.html\")",
+      "Bash(ls:*)"
+    ]
+  }
+}

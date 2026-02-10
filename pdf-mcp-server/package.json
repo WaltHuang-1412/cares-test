@@ -1,0 +1,21 @@
+{
+  "name": "pdf-reader-mcp-server",
+  "version": "1.0.0",
+  "description": "MCP server for reading PDF files accurately",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.4",
+    "pdf-parse": "^1.1.1"
+  },
+  "keywords": [
+    "mcp",
+    "pdf",
+    "reader"
+  ],
+  "author": "",
+  "license": "MIT"
+}

@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B-ALL 維持期 - 每日記錄表</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&family=Noto+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'medical-primary': '#0891B2',
+                        'medical-secondary': '#22D3EE',
+                        'medical-cta': '#22C55E',
+                        'medical-bg': '#F0FDFA',
+                        'medical-text': '#134E4A',
+                    },
+                    fontFamily: {
+                        'heading': ['Figtree', 'sans-serif'],
+                        'body': ['Noto Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { font-family: 'Noto Sans', sans-serif; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Figtree', sans-serif; }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        *:focus {
+            outline: 3px solid #0891B2;
+            outline-offset: 2px;
+        }
+
+        input, select, textarea, button {
+            transition: all 200ms ease-in-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .slide-in {
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .shake {
+            animation: shake 0.3s ease-in-out;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.625rem 1.25rem;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            font-size: 0.875rem;
+            cursor: pointer;
+            border: none;
+            transition: all 200ms ease-in-out;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-primary {
+            background: #0891B2;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #0e7490;
+        }
+
+        .btn-secondary {
+            background: #22D3EE;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #06b6d4;
+        }
+
+        .btn-success {
+            background: #22C55E;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #16a34a;
+        }
+
+        .btn-outline {
+            background: white;
+            color: #0891B2;
+            border: 2px solid #0891B2;
+        }
+
+        .btn-outline:hover {
+            background: #f0fdfa;
+        }
+
+        .icon {
+            width: 1.25rem;
+            height: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .drug-card {
+            border: 2px solid #e5e7eb;
+            border-radius: 1rem;
+            padding: 1.25rem;
+            transition: all 200ms ease-in-out;
+        }
+
+        .drug-card:hover {
+            border-color: #0891B2;
+            box-shadow: 0 4px 12px rgba(8, 145, 178, 0.1);
+        }
+
+        .drug-card.required {
+            background: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 100%);
+            border-color: #0891B2;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.375rem;
+            padding: 0.375rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .badge-required {
+            background: linear-gradient(135deg, #0891B2 0%, #22D3EE 100%);
+            color: white;
+        }
+
+        .badge-optional {
+            background: #f3f4f6;
+            color: #6b7280;
+        }
+
+        /* Add padding to number inputs to prevent overlap with unit labels */
+        input[type="number"] {
+            padding-right: 4.5rem !important;
+        }
+
+        @media print {
+            .no-print { display: none !important; }
+        }
+    </style>
+</head>
+<body class="bg-medical-bg font-body text-medical-text min-h-screen">
+
+    <!-- Header -->
+    <header class="bg-white border-b border-gray-200 sticky top-0 z-40 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-heading font-bold text-medical-text">
+                        TPOG ALL-2021 B-ALL 維持期
+                    </h1>
+                    <p class="text-sm text-gray-500 mt-0.5">Maintenance Phase - 840天療程（120週）</p>
+                </div>
+                <div class="no-print flex gap-2">
+                    <a href="maintenance-summary.html" class="btn btn-secondary">
+                        <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                        </svg>
+                        查看總結
+                    </a>
+                    <button onclick="saveData()" class="btn btn-success">
+                        <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/>
+                        </svg>
+                        儲存
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- Success Message -->
+        <div id="successMessage" class="hidden bg-green-50 border-l-4 border-green-500 text-green-800 rounded-lg p-4 mb-6 slide-in" role="alert">
+            <div class="flex items-start">
+                <svg class="w-6 h-6 text-green-500 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                <div>
+                    <h3 class="font-semibold text-lg">儲存成功</h3>
+                    <p class="text-sm mt-1">資料已安全儲存到本地瀏覽器</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Patient Info -->
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-200 mb-6 overflow-hidden">
+            <button onclick="togglePatientInfo()" class="w-full px-6 py-4 flex items-center justify-between hover:bg-gray-50 transition-colors cursor-pointer">
+                <h2 class="text-lg font-heading font-semibold text-medical-text">
+                    患者基本資料
+                </h2>
+                <svg id="patientInfoIcon" class="w-5 h-5 text-gray-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                </svg>
+            </button>
+            <div id="patientInfoContent" class="px-6 pb-6 border-t border-gray-100">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mt-4">
+                    <div>
+                        <label for="patientName" class="block text-sm font-medium text-gray-700 mb-2">
+                            患者姓名 <span class="text-red-500">*</span>
+                        </label>
+                        <input
+                            type="text"
+                            id="patientName"
+                            required
+                            class="w-full px-4 py-2.5 border-2 border-gray-300 rounded-lg focus:border-medical-primary focus:ring-2 focus:ring-medical-primary/20"
+                            placeholder="請輸入患者姓名"
+                        >
+                        <p id="patientNameError" class="mt-1 text-sm text-red-600 hidden" role="alert"></p>
+                    </div>
+                    <div>
+                        <label for="patientId" class="block text-sm font-medium text-gray-700 mb-2">
+                            病歷號碼 <span class="text-red-500">*</span>
+                        </label>
+                        <input
+                            type="text"
+                            id="patientId"
+                            required
+                            class="w-full px-4 py-2.5 border-2 border-gray-300 rounded-lg focus:border-medical-primary focus:ring-2 focus:ring-medical-primary/20"
+                            placeholder="例：A123456789"
+                        >
+                        <p id="patientIdError" class="mt-1 text-sm text-red-600 hidden" role="alert"></p>
+                    </div>
+                    <div>
+                        <label for="startDate" class="block text-sm font-medium text-gray-700 mb-2">
+                            治療開始日期 <span class="text-red-500">*</span>
+                        </label>
+                        <input
+                            type="date"
+                            id="startDate"
+                            required
+                            class="w-full px-4 py-2.5 border-2 border-gray-300 rounded-lg focus:border-medical-primary focus:ring-2 focus:ring-medical-primary/20 cursor-pointer"
+                        >
+                    </div>
+                    <div>
+                        <label for="physician" class="block text-sm font-medium text-gray-700 mb-2">
+                            主治醫師
+                        </label>
+                        <input
+                            type="text"
+                            id="physician"
+                            class="w-full px-4 py-2.5 border-2 border-gray-300 rounded-lg focus:border-medical-primary focus:ring-2 focus:ring-medical-primary/20"
+                            placeholder="請輸入主治醫師"
+                        >
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Day Navigation -->
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 mb-6">
+            <div class="flex items-center justify-between mb-6">
+                <button onclick="previousDay()" id="prevBtn" class="btn btn-outline">
+                    <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+                    </svg>
+                    上一天
+                </button>
+
+                <div class="text-center">
+                    <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-br from-medical-primary to-medical-secondary text-white mb-2">
+                        <div class="text-center">
+                            <div class="text-2xl font-bold" id="currentDayNumber">1</div>
+                            <div class="text-xs opacity-90">DAY</div>
+                        </div>
+                    </div>
+                    <div class="text-sm text-gray-600" id="currentWeek">
+                        第 1 週 / 共 120 週
+                    </div>
+                    <div class="text-xs text-gray-400 mt-1" id="currentDate">
+                        2026-02-06
+                    </div>
+                </div>
+
+                <button onclick="nextDay()" id="nextBtn" class="btn btn-primary">
+                    下一天
+                    <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="space-y-2">
+                <div class="flex justify-between text-sm text-gray-600">
+                    <span>療程進度</span>
+                    <span id="progressText">4.76%</span>
+                </div>
+                <div class="bg-gray-200 rounded-full h-2 overflow-hidden">
+                    <div id="progressBar" class="h-full bg-gradient-to-r from-medical-primary to-medical-secondary transition-all duration-300 rounded-full" style="width: 4.76%"></div>
+                </div>
+                <div class="flex justify-between text-xs text-gray-400">
+                    <span>第 1 天</span>
+                    <span>第 21 天</span>
+                </div>
+            </div>
+
+            <!-- Quick Jump -->
+            <div class="mt-6 no-print">
+                <label for="quickJump" class="block text-sm font-medium text-gray-700 mb-2">快速跳轉</label>
+                <select id="quickJump" onchange="jumpToDay(this.value)" class="w-full px-4 py-2.5 border-2 border-gray-300 rounded-lg focus:border-medical-primary focus:ring-2 focus:ring-medical-primary/20 cursor-pointer">
+                    <option value="">選擇天數...</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Medications -->
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 mb-6">
+            <h2 class="text-lg font-heading font-semibold text-medical-text mb-4 flex items-center gap-2">
+                <svg class="w-6 h-6 text-medical-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/>
+                </svg>
+                今日藥物治療
+            </h2>
+
+            <div class="grid grid-cols-1 gap-4">
+                <!-- 6MP -->
+                <div id="6mp-card" class="drug-card">
+                    <div class="flex items-start justify-between mb-3">
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2 mb-2">
+                                <h3 class="font-semibold text-gray-900">6MP</h3>
+                                <span id="6mp-badge" class="badge badge-required">必需</span>
+                            </div>
+                            <p class="text-sm text-gray-600 mb-1">口服 - 睡前服用</p>
+                            <p class="text-xs text-gray-500">給藥日：每天</p>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" id="6mp-check" class="sr-only peer" onchange="updateDrugStatus('6mp')">
+                            <div class="w-14 h-7 bg-gray-200 peer-focus:ring-4 peer-focus:ring-medical-primary/20 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[4px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-medical-primary"></div>
+                        </label>
+                    </div>
+                    <div id="6mp-time-group" class="hidden">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">服用時間</label>
+                        <input type="time" id="6mp-time" class="w-full px-4 py-2.5 border-2 border-gray-300 rounded-lg focus:border-medical-primary focus:ring-2 focus:ring-medical-primary/20">
+                    </div>
+                </div>
+
+                <!-- Dexamethasone -->
+                <div id="dexamethasone-card" class="drug-card">
+                    <div class="flex items-start justify-between mb-3">
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2 mb-2">
+                                <h3 class="font-semibold text-gray-900">Dexamethasone</h3>
+                                <span id="dexamethasone-badge" class="badge badge-optional">可選</span>
+                            </div>
+                            <p class="text-sm text-gray-600 mb-1">口服 - 類固醇</p>
+                            <p class="text-xs text-gray-500">給藥日：特定月份 Day 1-5</p>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" id="dexamethasone-check" class="sr-only peer" onchange="updateDrugStatus('dexamethasone')">
+                            <div class="w-14 h-7 bg-gray-200 peer-focus:ring-4 peer-focus:ring-medical-primary/20 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[4px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-medical-primary"></div>
+                        </label>
+                    </div>
+                    <div id="dexamethasone-time-group" class="hidden">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">服用時間</label>
+                        <input type="time" id="dexamethasone-time" class="w-full px-4 py-2.5 border-2 border-gray-300 rounded-lg focus:border-medical-primary focus:ring-2 focus:ring-medical-primary/20">
+                    </div>
+                </div>
+
+                <!-- MTX -->
+                <div id="mtx-card" class="drug-card">
+                    <div class="flex items-start justify-between mb-3">
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2 mb-2">
+                                <h3 class="font-semibold text-gray-900">MTX</h3>
+                                <span id="mtx-badge" class="badge badge-optional">可選</span>
+                            </div>
+                            <p class="text-sm text-gray-600 mb-1">靜脈/肌肉注射</p>
+                            <p class="text-xs text-gray-500">給藥日：每週 Day 1</p>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" id="mtx-check" class="sr-only peer" onchange="updateDrugStatus('mtx')">
+                            <div class="w-14 h-7 bg-gray-200 peer-focus:ring-4 peer-focus:ring-medical-primary/20 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[4px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-medical-primary"></div>
+                        </label>
+                    </div>
+                    <div id="mtx-time-group" class="hidden">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">施打時間</label>
+                        <input type="time" id="mtx-time" class="w-full px-4 py-2.5 border-2 border-gray-300 rounded-lg focus:border-medical-primary focus:ring-2 focus:ring-medical-primary/20">
+                    </div>
+                </div>
+
+                <!-- Oncovin -->
+                <div id="oncovin-card" class="drug-card">
+                    <div class="flex items-start justify-between mb-3">
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2 mb-2">
+                                <h3 class="font-semibold text-gray-900">Oncovin</h3>
+                                <span id="oncovin-badge" class="badge badge-optional">可選</span>
+                            </div>
+                            <p class="text-sm text-gray-600 mb-1">靜脈注射 - 安可平</p>
+                            <p class="text-xs text-gray-500">給藥日：特定月份 Day 1</p>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" id="oncovin-check" class="sr-only peer" onchange="updateDrugStatus('oncovin')">
+                            <div class="w-14 h-7 bg-gray-200 peer-focus:ring-4 peer-focus:ring-medical-primary/20 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[4px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-medical-primary"></div>
+                        </label>
+                    </div>
+                    <div id="oncovin-time-group" class="hidden">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">施打時間</label>
+                        <input type="time" id="oncovin-time" class="w-full px-4 py-2.5 border-2 border-gray-300 rounded-lg focus:border-medical-primary focus:ring-2 focus:ring-medical-primary/20">
+                    </div>
+                </div>
+
+                <!-- TIT -->
+                <div id="tit-card" class="drug-card">
+                    <div class="flex items-start justify-between mb-3">
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2 mb-2">
+                                <h3 class="font-semibold text-gray-900">TIT</h3>
+                                <span id="tit-badge" class="badge badge-optional">可選</span>
+                            </div>
+                            <p class="text-sm text-gray-600 mb-1">鞘內注射 - 背針</p>
+                            <p class="text-xs text-gray-500">給藥日：特定月份 Day 1</p>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" id="tit-check" class="sr-only peer" onchange="updateDrugStatus('tit')">
+                            <div class="w-14 h-7 bg-gray-200 peer-focus:ring-4 peer-focus:ring-medical-primary/20 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[4px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-medical-primary"></div>
+                        </label>
+                    </div>
+                    <div id="tit-time-group" class="hidden">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">施打時間</label>
+                        <input type="time" id="tit-time" class="w-full px-4 py-2.5 border-2 border-gray-300 rounded-lg focus:border-medical-primary focus:ring-2 focus:ring-medical-primary/20">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Blood Test -->
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 mb-6">
+            <h2 class="text-lg font-heading font-semibold text-medical-text mb-4 flex items-center gap-2">
+                <svg class="w-6 h-6 text-medical-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                </svg>
+                血液檢查數據
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label for="wbc" class="block text-sm font-medium text-gray-700 mb-2">
+                        白血球 (WBC)
+                    </label>
+                    <div class="relative">
+                        <input
+                            type="number"
+                            id="wbc"
+                            step="0.01"
+                            min="0"
+                            class="w-full px-4 py-2.5 border-2 border-gray-300 rounded-lg focus:border-medical-primary focus:ring-2 focus:ring-medical-primary/20"
+                            placeholder="例：4.5"
+                        >
+                        <span class="absolute right-4 top-1/2 -translate-y-1/2 text-sm text-gray-500">10³/μL</span>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="neutrophil" class="block text-sm font-medium text-gray-700 mb-2">
+                        中性球 (Neutrophil)
+                    </label>
+                    <div class="relative">
+                        <input
+                            type="number"
+                            id="neutrophil"
+                            step="0.01"
+                            min="0"
+                            class="w-full px-4 py-2.5 border-2 border-gray-300 rounded-lg focus:border-medical-primary focus:ring-2 focus:ring-medical-primary/20"
+                            placeholder="例：2.5"
+                        >
+                        <span class="absolute right-4 top-1/2 -translate-y-1/2 text-sm text-gray-500">10³/μL</span>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="hemoglobin" class="block text-sm font-medium text-gray-700 mb-2">
+                        血色素 (Hemoglobin)
+                    </label>
+                    <div class="relative">
+                        <input
+                            type="number"
+                            id="hemoglobin"
+                            step="0.1"
+                            min="0"
+                            class="w-full px-4 py-2.5 border-2 border-gray-300 rounded-lg focus:border-medical-primary focus:ring-2 focus:ring-medical-primary/20"
+                            placeholder="例：12.5"
+                        >
+                        <span class="absolute right-4 top-1/2 -translate-y-1/2 text-sm text-gray-500">g/dL</span>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="platelet" class="block text-sm font-medium text-gray-700 mb-2">
+                        血小板 (Platelet)
+                    </label>
+                    <div class="relative">
+                        <input
+                            type="number"
+                            id="platelet"
+                            step="1"
+                            min="0"
+                            class="w-full px-4 py-2.5 border-2 border-gray-300 rounded-lg focus:border-medical-primary focus:ring-2 focus:ring-medical-primary/20"
+                            placeholder="例：150"
+                        >
+                        <span class="absolute right-4 top-1/2 -translate-y-1/2 text-sm text-gray-500">10³/μL</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notes -->
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 mb-6">
+            <h2 class="text-lg font-heading font-semibold text-medical-text mb-4 flex items-center gap-2">
+                <svg class="w-6 h-6 text-medical-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                </svg>
+                備註
+            </h2>
+
+            <textarea
+                id="notes"
+                rows="4"
+                class="w-full px-4 py-2.5 border-2 border-gray-300 rounded-lg focus:border-medical-primary focus:ring-2 focus:ring-medical-primary/20 resize-none"
+                placeholder="請輸入任何需要記錄的事項..."
+            ></textarea>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-col sm:flex-row gap-3">
+            <button onclick="saveData()" class="btn btn-success flex-1 justify-center">
+                <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/>
+                </svg>
+                儲存當日記錄
+            </button>
+            <button onclick="exportData()" class="btn btn-outline flex-1 justify-center">
+                <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                </svg>
+                匯出所有資料
+            </button>
+        </div>
+
+    </main>
+
+    <script>
+        let currentDay = 1;
+        const TOTAL_DAYS = 840;
+
+        // Helper function to calculate month and day within month
+        function getDayInfo(day) {
+            // Each month = 28 days (4 weeks)
+            // Start from month 4
+            const monthIndex = Math.floor((day - 1) / 28);
+            const month = monthIndex + 4; // Start from month 4
+            const dayInMonth = ((day - 1) % 28) + 1;
+            const dayInWeek = ((day - 1) % 7) + 1;
+            return { month, dayInMonth, dayInWeek };
+        }
+
+        // Special months configuration
+        const specialMonths = {
+            dexamethasone: [8, 12, 16, 20, 24],
+            oncovin: [6, 11, 16, 24],
+            tit: [6, 11, 16, 24]
+        };
+
+        // Check if drug is required on this day
+        function isDrugRequired(drug, day) {
+            const { month, dayInMonth, dayInWeek } = getDayInfo(day);
+
+            switch(drug) {
+                case '6mp':
+                    return true; // Every day
+                case 'dexamethasone':
+                    return specialMonths.dexamethasone.includes(month) && dayInMonth <= 5;
+                case 'mtx':
+                    return dayInWeek === 1; // Every Monday (week day 1)
+                case 'oncovin':
+                    return specialMonths.oncovin.includes(month) && dayInMonth === 1;
+                case 'tit':
+                    return specialMonths.tit.includes(month) && dayInMonth === 1;
+                default:
+                    return false;
+            }
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check URL parameters
+            const urlParams = new URLSearchParams(window.location.search);
+            const dayParam = urlParams.get('day');
+            if (dayParam) {
+                currentDay = parseInt(dayParam);
+            }
+
+            loadPatientInfo();
+            loadDayData();
+            updateDayUI();
+        });
+
+        // Auto-save every 30 seconds
+        setInterval(() => {
+            saveData(true);
+        }, 30000);
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey || e.metaKey) {
+                if (e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    previousDay();
+                } else if (e.key === 'ArrowRight') {
+                    e.preventDefault();
+                    nextDay();
+                } else if (e.key === 's') {
+                    e.preventDefault();
+                    saveData();
+                }
+            }
+        });
+
+        function togglePatientInfo() {
+            const content = document.getElementById('patientInfoContent');
+            const icon = document.getElementById('patientInfoIcon');
+            content.classList.toggle('hidden');
+            icon.classList.toggle('rotate-180');
+        }
+
+        function previousDay() {
+            if (currentDay > 1) {
+                saveData(true);
+                currentDay--;
+                loadDayData();
+                updateDayUI();
+            }
+        }
+
+        function nextDay() {
+            if (currentDay < TOTAL_DAYS) {
+                saveData(true);
+                currentDay++;
+                loadDayData();
+                updateDayUI();
+            }
+        }
+
+        function updateDayUI() {
+            // Update day number and week
+            document.getElementById('currentDayNumber').textContent = currentDay;
+            const week = Math.ceil(currentDay / 7);
+            document.getElementById('currentWeek').textContent = `第 ${week} 週 / 共 120 週`;
+
+            // Update current date
+            const patientInfo = localStorage.getItem('maintenance_patient_info');
+            if (patientInfo) {
+                const data = JSON.parse(patientInfo);
+                if (data.startDate) {
+                    const startDate = new Date(data.startDate);
+                    const currentDate = new Date(startDate);
+                    currentDate.setDate(startDate.getDate() + currentDay - 1);
+                    document.getElementById('currentDate').textContent = currentDate.toISOString().split('T')[0];
+                }
+            }
+
+            // Update progress
+            const progress = (currentDay / TOTAL_DAYS) * 100;
+            document.getElementById('progressBar').style.width = progress.toFixed(2) + '%';
+            document.getElementById('progressText').textContent = progress.toFixed(2) + '%';
+
+            // Update button states
+            document.getElementById('prevBtn').disabled = currentDay === 1;
+            document.getElementById('nextBtn').disabled = currentDay === TOTAL_DAYS;
+
+            // Update quick jump dropdown
+            const quickJump = document.getElementById('quickJump');
+            quickJump.innerHTML = '<option value="">選擇天數...</option>';
+            for (let i = 1; i <= TOTAL_DAYS; i++) {
+                const option = document.createElement('option');
+                option.value = i;
+                option.textContent = `Day ${i} - 第 ${Math.ceil(i / 7)} 週`;
+                if (i === currentDay) {
+                    option.selected = true;
+                }
+                quickJump.appendChild(option);
+            }
+
+            // Update drug cards based on schedule
+            updateDrugCards();
+        }
+
+        function updateDrugCards() {
+            const drugs = ['6mp', 'dexamethasone', 'mtx', 'oncovin', 'tit'];
+
+            drugs.forEach(drug => {
+                const isRequired = isDrugRequired(drug, currentDay);
+                const card = document.getElementById(`${drug}-card`);
+                const badge = document.getElementById(`${drug}-badge`);
+
+                if (isRequired) {
+                    card.classList.add('required');
+                    if (badge) {
+                        badge.className = 'badge badge-required';
+                        badge.textContent = '必要';
+                    }
+                } else {
+                    card.classList.remove('required');
+                    if (badge) {
+                        badge.className = 'badge badge-optional';
+                        badge.textContent = '可選';
+                    }
+                }
+            });
+        }
+
+        function jumpToDay(day) {
+            if (day && day >= 1 && day <= TOTAL_DAYS) {
+                saveData(true);
+                currentDay = parseInt(day);
+                loadDayData();
+                updateDayUI();
+            }
+        }
+
+        function updateDrugStatus(drugId) {
+            const checkbox = document.getElementById(`${drugId}-check`);
+            const timeGroup = document.getElementById(`${drugId}-time-group`);
+
+            if (checkbox.checked) {
+                timeGroup.classList.remove('hidden');
+                // Set current time as default
+                const now = new Date();
+                const timeStr = now.getHours().toString().padStart(2, '0') + ':' +
+                              now.getMinutes().toString().padStart(2, '0');
+                document.getElementById(`${drugId}-time`).value = timeStr;
+            } else {
+                timeGroup.classList.add('hidden');
+                document.getElementById(`${drugId}-time`).value = '';
+            }
+        }
+
+        function loadPatientInfo() {
+            const patientInfo = localStorage.getItem('maintenance_patient_info');
+            if (patientInfo) {
+                const data = JSON.parse(patientInfo);
+                document.getElementById('patientName').value = data.name || '';
+                document.getElementById('patientId').value = data.id || '';
+                document.getElementById('startDate').value = data.startDate || '';
+                document.getElementById('physician').value = data.physician || '';
+            }
+        }
+
+        function savePatientInfo() {
+            const patientInfo = {
+                name: document.getElementById('patientName').value,
+                id: document.getElementById('patientId').value,
+                startDate: document.getElementById('startDate').value,
+                physician: document.getElementById('physician').value
+            };
+            localStorage.setItem('maintenance_patient_info', JSON.stringify(patientInfo));
+        }
+
+        function loadDayData() {
+            const dayData = localStorage.getItem(`maintenance_day_${currentDay}`);
+
+            // Reset all checkboxes and inputs
+            ['6mp', 'dexamethasone', 'mtx', 'oncovin', 'tit'].forEach(drug => {
+                document.getElementById(`${drug}-check`).checked = false;
+                document.getElementById(`${drug}-time`).value = '';
+                document.getElementById(`${drug}-time-group`).classList.add('hidden');
+            });
+
+            document.getElementById('wbc').value = '';
+            document.getElementById('neutrophil').value = '';
+            document.getElementById('hemoglobin').value = '';
+            document.getElementById('platelet').value = '';
+            document.getElementById('notes').value = '';
+
+            if (dayData) {
+                const data = JSON.parse(dayData);
+
+                // Load drug data
+                if (data.drugs) {
+                    Object.keys(data.drugs).forEach(drug => {
+                        if (data.drugs[drug].checked) {
+                            document.getElementById(`${drug}-check`).checked = true;
+                            document.getElementById(`${drug}-time`).value = data.drugs[drug].time || '';
+                            document.getElementById(`${drug}-time-group`).classList.remove('hidden');
+                        }
+                    });
+                }
+
+                // Load blood test data
+                if (data.bloodTest) {
+                    document.getElementById('wbc').value = data.bloodTest.wbc || '';
+                    document.getElementById('neutrophil').value = data.bloodTest.neutrophil || '';
+                    document.getElementById('hemoglobin').value = data.bloodTest.hemoglobin || '';
+                    document.getElementById('platelet').value = data.bloodTest.platelet || '';
+                }
+
+                // Load notes
+                document.getElementById('notes').value = data.notes || '';
+            }
+        }
+
+        function saveDayData() {
+            const dayData = {
+                drugs: {
+                    '6mp': {
+                        checked: document.getElementById('6mp-check').checked,
+                        time: document.getElementById('6mp-time').value
+                    },
+                    dexamethasone: {
+                        checked: document.getElementById('dexamethasone-check').checked,
+                        time: document.getElementById('dexamethasone-time').value
+                    },
+                    mtx: {
+                        checked: document.getElementById('mtx-check').checked,
+                        time: document.getElementById('mtx-time').value
+                    },
+                    oncovin: {
+                        checked: document.getElementById('oncovin-check').checked,
+                        time: document.getElementById('oncovin-time').value
+                    },
+                    tit: {
+                        checked: document.getElementById('tit-check').checked,
+                        time: document.getElementById('tit-time').value
+                    }
+                },
+                bloodTest: {
+                    wbc: document.getElementById('wbc').value,
+                    neutrophil: document.getElementById('neutrophil').value,
+                    hemoglobin: document.getElementById('hemoglobin').value,
+                    platelet: document.getElementById('platelet').value
+                },
+                notes: document.getElementById('notes').value
+            };
+
+            // Only save when there's actual data
+            const hasAnyData =
+                dayData.drugs['6mp'].checked ||
+                dayData.drugs.dexamethasone.checked ||
+                dayData.drugs.mtx.checked ||
+                dayData.drugs.oncovin.checked ||
+                dayData.drugs.tit.checked ||
+                dayData.bloodTest.wbc ||
+                dayData.bloodTest.neutrophil ||
+                dayData.bloodTest.hemoglobin ||
+                dayData.bloodTest.platelet ||
+                (dayData.notes && dayData.notes.trim().length > 0);
+
+            if (hasAnyData) {
+                localStorage.setItem(`maintenance_day_${currentDay}`, JSON.stringify(dayData));
+            } else {
+                localStorage.removeItem(`maintenance_day_${currentDay}`);
+            }
+        }
+
+        function saveData(silent = false) {
+            savePatientInfo();
+            saveDayData();
+
+            if (!silent) {
+                showSuccessMessage();
+            }
+        }
+
+        function showSuccessMessage() {
+            const msg = document.getElementById('successMessage');
+            msg.classList.remove('hidden');
+            setTimeout(() => {
+                msg.classList.add('hidden');
+            }, 3000);
+        }
+
+        function exportData() {
+            const exportData = {
+                patientInfo: JSON.parse(localStorage.getItem('reinduction_patient_info') || '{}'),
+                days: {}
+            };
+
+            for (let i = 1; i <= 21; i++) {
+                const dayData = localStorage.getItem(`reinduction_day_${i}`);
+                if (dayData) {
+                    exportData.days[`day_${i}`] = JSON.parse(dayData);
+                }
+            }
+
+            const dataStr = JSON.stringify(exportData, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `b-all-reinduction-${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+    </script>
+
+</body>
+</html>

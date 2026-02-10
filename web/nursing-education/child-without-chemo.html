@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>13PW 住院團衛紀錄單 - 兒童（不注射化療）</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'medical-primary': '#0891B2',
+                        'medical-secondary': '#22D3EE',
+                        'medical-accent': '#22C55E',
+                        'medical-bg': '#F0FDFA',
+                        'medical-text': '#0F172A'
+                    },
+                    fontFamily: {
+                        'heading': ['Figtree', 'Noto Sans TC', 'sans-serif'],
+                        'body': ['Noto Sans TC', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        * { font-family: 'Noto Sans TC', sans-serif; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Figtree', 'Noto Sans TC', sans-serif; }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        *:focus {
+            outline: 3px solid #0891B2;
+            outline-offset: 2px;
+        }
+
+        input, select, textarea, button {
+            transition: all 200ms ease-in-out;
+        }
+
+        .signature-pad {
+            border: 2px dashed #cbd5e1;
+            border-radius: 0.5rem;
+            cursor: crosshair;
+            background: white;
+        }
+
+        .signature-pad:hover {
+            border-color: #0891B2;
+            background: #f0fdfa;
+        }
+
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white !important; }
+            .signature-pad { border: 1px solid #000; }
+        }
+    </style>
+</head>
+<body class="bg-medical-bg font-body text-medical-text min-h-screen p-4 md:p-8">
+    <div class="max-w-5xl mx-auto">
+        <!-- Header -->
+        <div class="bg-white rounded-2xl shadow-lg border-2 border-medical-primary mb-6 overflow-hidden">
+            <div class="bg-gradient-to-r from-medical-primary to-medical-secondary p-6 text-white">
+                <div class="flex items-center gap-3 mb-2">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                    </svg>
+                    <h1 class="text-2xl md:text-3xl font-heading font-bold">台大醫院護理部團體護理指導活動記錄表</h1>
+                </div>
+                <p class="text-medical-bg/90 text-sm">13PW 住院團衛紀錄單 - 兒童（不注射化療者）</p>
+            </div>
+        </div>
+
+        <form id="recordForm" class="space-y-6">
+            <!-- 基本資訊 -->
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6">
+                <h2 class="text-xl font-heading font-semibold text-medical-primary mb-4 flex items-center gap-2">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                    </svg>
+                    基本資訊
+                </h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="date" class="block text-sm font-medium text-gray-700 mb-2">日期</label>
+                        <input type="date" id="date" required
+                            class="w-full px-4 py-2.5 border-2 border-gray-300 rounded-lg focus:border-medical-primary focus:ring-2 focus:ring-medical-primary/20">
+                    </div>
+
+                    <div>
+                        <label for="time" class="block text-sm font-medium text-gray-700 mb-2">時間</label>
+                        <input type="time" id="time" required
+                            class="w-full px-4 py-2.5 border-2 border-gray-300 rounded-lg focus:border-medical-primary focus:ring-2 focus:ring-medical-primary/20">
+                    </div>
+
+                    <div>
+                        <label for="location" class="block text-sm font-medium text-gray-700 mb-2">地點</label>
+                        <input type="text" id="location" value="13PW討論室" required
+                            class="w-full px-4 py-2.5 border-2 border-gray-300 rounded-lg focus:border-medical-primary focus:ring-2 focus:ring-medical-primary/20">
+                    </div>
+
+                    <div>
+                        <label for="presenter" class="block text-sm font-medium text-gray-700 mb-2">主講者</label>
+                        <input type="text" id="presenter" required
+                            class="w-full px-4 py-2.5 border-2 border-gray-300 rounded-lg focus:border-medical-primary focus:ring-2 focus:ring-medical-primary/20">
+                    </div>
+
+                    <div class="md:col-span-2">
+                        <label for="topic" class="block text-sm font-medium text-gray-700 mb-2">講題</label>
+                        <input type="text" id="topic" value="免疫功能不全兒童之照護之護理指導及住院相關注意事項" required
+                            class="w-full px-4 py-2.5 border-2 border-gray-300 rounded-lg focus:border-medical-primary focus:ring-2 focus:ring-medical-primary/20">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 參加人員 -->
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6">
+                <h2 class="text-xl font-heading font-semibold text-medical-primary mb-4 flex items-center gap-2">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                    </svg>
+                    參加人員
+                </h2>
+
+                <div class="mb-4">
+                    <label for="participants" class="block text-sm font-medium text-gray-700 mb-2">參加人員簽名（每行一位，按 Enter 新增）</label>
+                    <textarea id="participants" rows="6" placeholder="請輸入參加人員姓名，每行一位"
+                        class="w-full px-4 py-2.5 border-2 border-gray-300 rounded-lg focus:border-medical-primary focus:ring-2 focus:ring-medical-primary/20"></textarea>
+                </div>
+
+                <div class="bg-medical-bg border-l-4 border-medical-primary p-4 rounded-lg">
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm font-medium text-gray-700">參加人數統計</span>
+                        <span class="text-2xl font-bold text-medical-primary" id="participantCount">0</span>
+                        <span class="text-sm text-gray-600">人</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 活動內容 -->
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6">
+                <h2 class="text-xl font-heading font-semibold text-medical-primary mb-4 flex items-center gap-2">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/>
+                    </svg>
+                    一、活動內容
+                </h2>
+
+                <div class="space-y-3">
+                    <label class="flex items-start gap-3 p-4 rounded-lg border-2 border-gray-200 hover:border-medical-primary hover:bg-medical-bg/30 cursor-pointer transition-all">
+                        <input type="checkbox" class="w-5 h-5 rounded border-2 border-gray-300 text-medical-primary focus:ring-2 focus:ring-medical-primary/20 cursor-pointer mt-0.5" checked>
+                        <span class="text-gray-700">（一）配戴手圈的重要性、住院期間用物準備之建議</span>
+                    </label>
+
+                    <label class="flex items-start gap-3 p-4 rounded-lg border-2 border-gray-200 hover:border-medical-primary hover:bg-medical-bg/30 cursor-pointer transition-all">
+                        <input type="checkbox" class="w-5 h-5 rounded border-2 border-gray-300 text-medical-primary focus:ring-2 focus:ring-medical-primary/20 cursor-pointer mt-0.5" checked>
+                        <span class="text-gray-700">（二）出院準備服務之簡介</span>
+                    </label>
+
+                    <label class="flex items-start gap-3 p-4 rounded-lg border-2 border-gray-200 hover:border-medical-primary hover:bg-medical-bg/30 cursor-pointer transition-all">
+                        <input type="checkbox" class="w-5 h-5 rounded border-2 border-gray-300 text-medical-primary focus:ring-2 focus:ring-medical-primary/20 cursor-pointer mt-0.5" checked>
+                        <span class="text-gray-700">（三）免疫功能不全兒童之照護之護理指導</span>
+                    </label>
+
+                    <label class="flex items-start gap-3 p-4 rounded-lg border-2 border-gray-200 hover:border-medical-primary hover:bg-medical-bg/30 cursor-pointer transition-all">
+                        <input type="checkbox" class="w-5 h-5 rounded border-2 border-gray-300 text-medical-primary focus:ring-2 focus:ring-medical-primary/20 cursor-pointer mt-0.5" checked>
+                        <span class="text-gray-700">（四）藥物及食物交互作用衛教</span>
+                    </label>
+
+                    <label class="flex items-start gap-3 p-4 rounded-lg border-2 border-gray-200 hover:border-medical-primary hover:bg-medical-bg/30 cursor-pointer transition-all">
+                        <input type="checkbox" class="w-5 h-5 rounded border-2 border-gray-300 text-medical-primary focus:ring-2 focus:ring-medical-primary/20 cursor-pointer mt-0.5" checked>
+                        <span class="text-gray-700">（五）疼痛處理之護理指導</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- 討論 -->
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6">
+                <h2 class="text-xl font-heading font-semibold text-medical-primary mb-4 flex items-center gap-2">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                    </svg>
+                    二、討論
+                </h2>
+
+                <textarea id="discussion" rows="6" placeholder="請輸入討論內容"
+                    class="w-full px-4 py-2.5 border-2 border-gray-300 rounded-lg focus:border-medical-primary focus:ring-2 focus:ring-medical-primary/20"></textarea>
+            </div>
+
+            <!-- 簽名欄位 -->
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6">
+                <h2 class="text-xl font-heading font-semibold text-medical-primary mb-4 flex items-center gap-2">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
+                    </svg>
+                    簽名欄位
+                </h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="nurseManager" class="block text-sm font-medium text-gray-700 mb-2">護理長</label>
+                        <input type="text" id="nurseManager"
+                            class="w-full px-4 py-2.5 border-2 border-gray-300 rounded-lg focus:border-medical-primary focus:ring-2 focus:ring-medical-primary/20">
+                    </div>
+
+                    <div>
+                        <label for="patientLabel" class="block text-sm font-medium text-gray-700 mb-2">病人名條</label>
+                        <input type="text" id="patientLabel"
+                            class="w-full px-4 py-2.5 border-2 border-gray-300 rounded-lg focus:border-medical-primary focus:ring-2 focus:ring-medical-primary/20">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 操作按鈕 -->
+            <div class="flex flex-wrap gap-4 no-print">
+                <button type="button" onclick="saveData()" class="flex-1 min-w-[200px] flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-medical-primary to-medical-secondary text-white rounded-lg font-semibold hover:shadow-lg transition-all">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/>
+                    </svg>
+                    儲存記錄
+                </button>
+
+                <button type="button" onclick="window.print()" class="flex-1 min-w-[200px] flex items-center justify-center gap-2 px-6 py-3 bg-medical-accent text-white rounded-lg font-semibold hover:shadow-lg transition-all">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+                    </svg>
+                    列印 / 匯出 PDF
+                </button>
+
+                <button type="button" onclick="resetForm()" class="flex-1 min-w-[200px] flex items-center justify-center gap-2 px-6 py-3 bg-gray-500 text-white rounded-lg font-semibold hover:bg-gray-600 transition-all">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                    </svg>
+                    重設表單
+                </button>
+            </div>
+        </form>
+
+        <!-- Footer -->
+        <div class="mt-8 text-center text-sm text-gray-500">
+            <p>台大醫院護理部團體護理指導活動記錄表 - 13PW 兒童（不注射化療）</p>
+            <p class="mt-1">資料自動儲存於本地瀏覽器</p>
+        </div>
+    </div>
+
+    <script>
+        // 設定今天日期
+        document.getElementById('date').valueAsDate = new Date();
+
+        // 計算參加人數
+        document.getElementById('participants').addEventListener('input', function() {
+            const lines = this.value.trim().split('\n').filter(line => line.trim().length > 0);
+            document.getElementById('participantCount').textContent = lines.length;
+        });
+
+        // 儲存資料
+        function saveData() {
+            const data = {
+                date: document.getElementById('date').value,
+                time: document.getElementById('time').value,
+                location: document.getElementById('location').value,
+                presenter: document.getElementById('presenter').value,
+                topic: document.getElementById('topic').value,
+                participants: document.getElementById('participants').value,
+                activities: Array.from(document.querySelectorAll('input[type="checkbox"]')).map((cb, idx) => ({
+                    checked: cb.checked,
+                    text: cb.nextElementSibling.textContent
+                })),
+                discussion: document.getElementById('discussion').value,
+                nurseManager: document.getElementById('nurseManager').value,
+                patientLabel: document.getElementById('patientLabel').value,
+                savedAt: new Date().toISOString()
+            };
+
+            localStorage.setItem('nursing_child_no_chemo', JSON.stringify(data));
+
+            alert('✅ 記錄已儲存！\n\n儲存時間：' + new Date().toLocaleString('zh-TW'));
+        }
+
+        // 載入資料
+        function loadData() {
+            const saved = localStorage.getItem('nursing_child_no_chemo');
+            if (!saved) return;
+
+            const data = JSON.parse(saved);
+
+            document.getElementById('date').value = data.date || '';
+            document.getElementById('time').value = data.time || '';
+            document.getElementById('location').value = data.location || '13PW討論室';
+            document.getElementById('presenter').value = data.presenter || '';
+            document.getElementById('topic').value = data.topic || '免疫功能不全兒童之照護之護理指導及住院相關注意事項';
+            document.getElementById('participants').value = data.participants || '';
+            document.getElementById('discussion').value = data.discussion || '';
+            document.getElementById('nurseManager').value = data.nurseManager || '';
+            document.getElementById('patientLabel').value = data.patientLabel || '';
+
+            // 載入活動勾選狀態
+            if (data.activities) {
+                const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+                data.activities.forEach((item, idx) => {
+                    if (checkboxes[idx]) {
+                        checkboxes[idx].checked = item.checked;
+                    }
+                });
+            }
+
+            // 更新參加人數
+            const lines = data.participants.trim().split('\n').filter(line => line.trim().length > 0);
+            document.getElementById('participantCount').textContent = lines.length;
+        }
+
+        // 重設表單
+        function resetForm() {
+            if (!confirm('⚠️ 確定要重設表單嗎？所有未儲存的資料將會遺失！')) {
+                return;
+            }
+
+            document.getElementById('recordForm').reset();
+            document.getElementById('date').valueAsDate = new Date();
+            document.getElementById('location').value = '13PW討論室';
+            document.getElementById('topic').value = '免疫功能不全兒童之照護之護理指導及住院相關注意事項';
+            document.getElementById('participantCount').textContent = '0';
+
+            // 重新勾選所有預設項目
+            document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = true);
+        }
+
+        // 頁面載入時載入資料
+        window.onload = loadData;
+    </script>
+</body>
+</html>
