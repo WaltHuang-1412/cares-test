@@ -401,8 +401,8 @@
             const savedPatient = localStorage.getItem('consolidation_patient_info');
             if (savedPatient) {
                 const data = JSON.parse(savedPatient);
-                document.getElementById('displayPatientName').textContent = data.patientName || '-';
-                document.getElementById('displayPatientId').textContent = data.patientId || '-';
+                document.getElementById('displayPatientName').textContent = data.name || '-';
+                document.getElementById('displayPatientId').textContent = data.id || '-';
                 document.getElementById('displayStartDate').textContent = data.startDate || '-';
                 document.getElementById('displayPhysician').textContent = data.physician || '-';
             }

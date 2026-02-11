@@ -914,12 +914,12 @@
 
         function exportData() {
             const exportData = {
-                patientInfo: JSON.parse(localStorage.getItem('reinduction_patient_info') || '{}'),
+                patientInfo: JSON.parse(localStorage.getItem('maintenance_patient_info') || '{}'),
                 days: {}
             };
 
-            for (let i = 1; i <= 21; i++) {
-                const dayData = localStorage.getItem(`reinduction_day_${i}`);
+            for (let i = 1; i <= TOTAL_DAYS; i++) {
+                const dayData = localStorage.getItem(`maintenance_day_${i}`);
                 if (dayData) {
                     exportData.days[`day_${i}`] = JSON.parse(dayData);
                 }
@@ -930,7 +930,7 @@
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `b-all-reinduction-${new Date().toISOString().split('T')[0]}.json`;
+            a.download = `b-all-maintenance-${new Date().toISOString().split('T')[0]}.json`;
             a.click();
             URL.revokeObjectURL(url);
         }
