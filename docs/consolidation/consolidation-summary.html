@@ -170,10 +170,6 @@
             background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
         }
 
-        .has-data {
-            background: #dcfce7 !important;
-        }
-
         /* Add padding to number inputs to prevent overlap with unit labels */
         input[type="number"] {
             padding-right: 4.5rem !important;
@@ -199,23 +195,17 @@
             <div class="flex items-center justify-between">
                 <div>
                     <h1 class="text-xl sm:text-2xl font-heading font-bold text-medical-text">
-                        B-ALL 鞏固期 - 療程總覽
+                        TPOG ALL-2021 B-ALL 鞏固期 - 療程總覽
                     </h1>
-                    <p class="text-sm text-gray-500 mt-0.5">56 天完整記錄總表</p>
+                    <p class="text-sm text-gray-500 mt-0.5">Consolidation Phase - 56天完整記錄</p>
                 </div>
-                <div class="no-print flex gap-2">
+                <div class="flex gap-2">
                     <a href="consolidation-daily.html" class="btn btn-secondary">
                         <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
                         </svg>
                         每日記錄
                     </a>
-                    <button onclick="refreshData()" class="btn btn-success">
-                        <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
-                        </svg>
-                        重新整理
-                    </button>
                     <button onclick="window.print()" class="btn btn-outline">
                         <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
@@ -306,36 +296,48 @@
             </div>
         </div>
 
-        <!-- Complete Table -->
-        <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 overflow-x-auto">
-            <h2 class="text-lg font-heading font-semibold text-gray-800 mb-2 flex items-center gap-2">
-                <svg class="w-5 h-5 text-medical-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/>
-                </svg>
-                完整療程記錄表
-            </h2>
-            <p class="text-sm text-gray-500 mb-4">點擊任一天可跳轉至詳細記錄</p>
+        <!-- Legend -->
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 mb-6 no-print">
+            <h2 class="text-lg font-heading font-semibold text-medical-text mb-4">圖例說明</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                <div class="flex items-center gap-2">
+                    <div class="w-4 h-4 rounded" style="background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);"></div>
+                    <span>必要給藥日</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="check-mark">✓</span>
+                    <span>已施打</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="text-gray-400">-</span>
+                    <span>未施打</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Treatment Table -->
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 mb-6">
+            <h2 class="text-lg font-heading font-semibold text-medical-text mb-4">56天完整治療記錄</h2>
 
             <div class="table-container">
                 <table>
                     <thead>
                         <tr>
                             <th rowspan="2" style="min-width: 60px;">週次</th>
-                            <th rowspan="2" style="min-width: 70px;">給藥日</th>
-                            <th colspan="4">藥物施打記錄</th>
-                            <th rowspan="2" style="min-width: 80px;">時間</th>
-                            <th colspan="4">血液檢查數據</th>
+                            <th rowspan="2" style="min-width: 60px;">天數</th>
+                            <th colspan="4">藥物治療</th>
+                            <th colspan="4">血液檢查</th>
                             <th rowspan="2" style="min-width: 100px;">備註</th>
                         </tr>
                         <tr>
-                            <th style="min-width: 50px;">6MP<br><small>(睡前)</small></th>
-                            <th style="min-width: 50px;">MTX<br><small>(黃藥)</small></th>
-                            <th style="min-width: 65px;">Leuco-<br>vorin</th>
-                            <th style="min-width: 50px;">TIT<br><small>(背針)</small></th>
-                            <th style="min-width: 70px;">白血球<br><small>(K/μL)</small></th>
-                            <th style="min-width: 70px;">中性球<br><small>(K/μL)</small></th>
-                            <th style="min-width: 70px;">血色素<br><small>(g/dL)</small></th>
-                            <th style="min-width: 70px;">血小板<br><small>(K/μL)</small></th>
+                            <th style="min-width: 80px;">6MP<br><span class="text-xs font-normal">(口服)</span></th>
+                            <th style="min-width: 80px;">MTX<br><span class="text-xs font-normal">(靜脈)</span></th>
+                            <th style="min-width: 80px;">Leuco-<br>vorin<br><span class="text-xs font-normal">(口服)</span></th>
+                            <th style="min-width: 80px;">TIT<br><span class="text-xs font-normal">(鞘內)</span></th>
+                            <th style="min-width: 60px;">WBC</th>
+                            <th style="min-width: 60px;">Neut</th>
+                            <th style="min-width: 60px;">Hb</th>
+                            <th style="min-width: 60px;">PLT</th>
                         </tr>
                     </thead>
                     <tbody id="summaryTableBody">
@@ -344,45 +346,7 @@
                 </table>
             </div>
         </div>
-
-        <!-- Legend -->
-        <div class="bg-blue-50 border border-blue-200 rounded-xl p-4 mt-6 no-print">
-            <h3 class="font-semibold text-blue-800 mb-3 flex items-center gap-2">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                </svg>
-                圖例說明
-            </h3>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm">
-                <div class="flex items-center gap-2">
-                    <div class="w-4 h-4 bg-green-100 border border-green-200 rounded"></div>
-                    <span>淺綠色背景 = 已填寫資料</span>
-                </div>
-                <div class="flex items-center gap-2">
-                    <svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
-                    </svg>
-                    <span>綠色勾號 = 已施打/服用</span>
-                </div>
-                <div class="flex items-center gap-2">
-                    <svg class="w-4 h-4 text-gray-300" fill="currentColor" viewBox="0 0 24 24">
-                        <circle cx="12" cy="12" r="8"/>
-                    </svg>
-                    <span>灰色圓圈 = 應打但未打</span>
-                </div>
-                <div class="flex items-center gap-2">
-                    <span class="text-gray-400">-</span>
-                    <span>灰色 = 當日未使用</span>
-                </div>
-            </div>
-        </div>
     </main>
-
-    <!-- Footer -->
-    <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center text-sm text-gray-500 no-print">
-        <p>&copy; 2026 TPOG ALL-2021 治療記錄系統</p>
-        <p class="mt-1 text-xs">本表單僅供醫療記錄使用</p>
-    </footer>
 
     <script>
         const TOTAL_DAYS = 56;
@@ -397,170 +361,165 @@
             };
         }
 
-        function loadData() {
-            const savedPatient = localStorage.getItem('consolidation_patient_info');
-            if (savedPatient) {
-                const data = JSON.parse(savedPatient);
+        function loadPatientInfo() {
+            const patientInfo = localStorage.getItem('consolidation_patient_info');
+            if (patientInfo) {
+                const data = JSON.parse(patientInfo);
                 document.getElementById('displayPatientName').textContent = data.name || '-';
                 document.getElementById('displayPatientId').textContent = data.id || '-';
                 document.getElementById('displayStartDate').textContent = data.startDate || '-';
                 document.getElementById('displayPhysician').textContent = data.physician || '-';
             }
+        }
 
+        function getDayData(day) {
+            const dayData = localStorage.getItem(`consolidation_day_${day}`);
+            return dayData ? JSON.parse(dayData) : null;
+        }
+
+        function generateTable() {
             const tbody = document.getElementById('summaryTableBody');
             tbody.innerHTML = '';
 
-            let completedDays = 0;
-            let totalDrugsTaken = 0;
-            let totalDrugsRequired = 0;
+            for (let day = 1; day <= TOTAL_DAYS; day++) {
+                const week = Math.ceil(day / 7);
+                const schedule = getDrugSchedule(day);
+                const data = getDayData(day);
 
-            for (let week = 1; week <= 8; week++) {
-                const startDay = (week - 1) * 7 + 1;
-                const endDay = week * 7;
+                const tr = document.createElement('tr');
 
-                for (let day = startDay; day <= endDay; day++) {
-                    const schedule = getDrugSchedule(day);
-                    const dayData = localStorage.getItem(`consolidation_day_${day}`);
-                    const data = dayData ? JSON.parse(dayData) : null;
-
-                    // 更嚴格的判斷：檢查是否有實際填寫的資料
-                    let hasData = false;
-                    if (data) {
-                        // 檢查是否有勾選任何藥物
-                        const hasDrugs = data.drugs && (
-                            (data.drugs['6mp'] && data.drugs['6mp'].checked) ||
-                            (data.drugs.mtx && data.drugs.mtx.checked) ||
-                            (data.drugs.leucovorin && data.drugs.leucovorin.checked) ||
-                            (data.drugs.tit && data.drugs.tit.checked)
-                        );
-
-                        // 檢查是否有填寫血液檢查數據
-                        const hasBloodTest = data.bloodTest && (
-                            data.bloodTest.wbc ||
-                            data.bloodTest.neutrophil ||
-                            data.bloodTest.hemoglobin ||
-                            data.bloodTest.platelet
-                        );
-
-                        // 檢查是否有備註
-                        const hasNotes = data.notes && data.notes.trim().length > 0;
-
-                        hasData = hasDrugs || hasBloodTest || hasNotes;
-                    }
-
-                    if (hasData) completedDays++;
-
-                    if (schedule['6mp']) totalDrugsRequired++;
-                    if (schedule.mtx) totalDrugsRequired++;
-                    if (schedule.leucovorin) totalDrugsRequired++;
-                    if (schedule.tit) totalDrugsRequired++;
-
-                    if (data && data.drugs) {
-                        if (data.drugs['6mp'] && data.drugs['6mp'].checked) totalDrugsTaken++;
-                        if (schedule.mtx && data.drugs.mtx && data.drugs.mtx.checked) totalDrugsTaken++;
-                        if (schedule.leucovorin && data.drugs.leucovorin && data.drugs.leucovorin.checked) totalDrugsTaken++;
-                        if (schedule.tit && data.drugs.tit && data.drugs.tit.checked) totalDrugsTaken++;
-                    }
-
-                    const row = document.createElement('tr');
-                    if (hasData) row.classList.add('has-data');
-                    row.onclick = () => goToDayDetail(day);
-
-                    if (day === startDay) {
-                        const weekCell = document.createElement('td');
-                        weekCell.className = 'font-semibold bg-gray-50';
-                        weekCell.rowSpan = 7;
-                        weekCell.textContent = `第 ${week} 週`;
-                        row.appendChild(weekCell);
-                    }
-
-                    const dayCell = document.createElement('td');
-                    dayCell.className = 'day-cell';
-                    dayCell.innerHTML = `<span class="text-medical-primary underline cursor-pointer">Day ${day}</span>`;
-                    row.appendChild(dayCell);
-
-                    ['6mp', 'mtx', 'leucovorin', 'tit'].forEach(drug => {
-                        const cell = document.createElement('td');
-                        if (schedule[drug]) {
-                            if (data && data.drugs && data.drugs[drug] && data.drugs[drug].checked) {
-                                cell.innerHTML = `<svg class="w-4 h-4 inline text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
-                                </svg>`;
-                            } else {
-                                cell.innerHTML = `<svg class="w-3 h-3 inline text-gray-300" fill="currentColor" viewBox="0 0 24 24">
-                                    <circle cx="12" cy="12" r="8"/>
-                                </svg>`;
-                            }
-                        } else {
-                            cell.innerHTML = '<span class="text-gray-400">-</span>';
-                        }
-                        row.appendChild(cell);
-                    });
-
-                    const timeCell = document.createElement('td');
-                    if (data && data.drugs) {
-                        const times = [];
-                        if (data.drugs['6mp'] && data.drugs['6mp'].time) times.push(data.drugs['6mp'].time);
-                        if (data.drugs.mtx && data.drugs.mtx.time) times.push(data.drugs.mtx.time);
-                        if (data.drugs.leucovorin && data.drugs.leucovorin.time) times.push(data.drugs.leucovorin.time);
-                        if (data.drugs.tit && data.drugs.tit.time) times.push(data.drugs.tit.time);
-                        timeCell.textContent = times.length > 0 ? times[0] : '-';
-                    } else {
-                        timeCell.textContent = '-';
-                    }
-                    row.appendChild(timeCell);
-
-                    ['wbc', 'neutrophil', 'hemoglobin', 'platelet'].forEach(test => {
-                        const cell = document.createElement('td');
-                        cell.textContent = (data && data.bloodTest && data.bloodTest[test]) || '-';
-                        row.appendChild(cell);
-                    });
-
-                    const notesCell = document.createElement('td');
-                    notesCell.style.fontSize = '0.7rem';
-                    notesCell.style.maxWidth = '120px';
-                    notesCell.style.overflow = 'hidden';
-                    notesCell.style.textOverflow = 'ellipsis';
-                    notesCell.style.whiteSpace = 'nowrap';
-                    notesCell.textContent = (data && data.notes) || '-';
-                    notesCell.title = (data && data.notes) || '';
-                    row.appendChild(notesCell);
-
-                    tbody.appendChild(row);
+                // Week column (only show on first day of week)
+                if ((day - 1) % 7 === 0) {
+                    const weekCell = document.createElement('td');
+                    weekCell.className = 'font-semibold bg-gray-50';
+                    weekCell.textContent = `第 ${week} 週`;
+                    weekCell.rowSpan = 7;
+                    tr.appendChild(weekCell);
                 }
-            }
 
-            document.getElementById('completedDays').textContent = completedDays;
-            document.getElementById('completionRate').textContent = `${((completedDays / TOTAL_DAYS) * 100).toFixed(1)}%`;
-            document.getElementById('drugCompliance').textContent = totalDrugsRequired > 0 ? `${((totalDrugsTaken / totalDrugsRequired) * 100).toFixed(1)}%` : '0%';
-            document.getElementById('remainingDays').textContent = TOTAL_DAYS - completedDays;
+                // Day column
+                const dayCell = document.createElement('td');
+                dayCell.className = 'day-cell';
+                dayCell.textContent = `Day ${day}`;
+                dayCell.onclick = () => goToDay(day);
+                tr.appendChild(dayCell);
+
+                // Drug columns
+                const drugs = ['6mp', 'mtx', 'leucovorin', 'tit'];
+                drugs.forEach(drug => {
+                    const cell = document.createElement('td');
+                    const isRequired = schedule[drug];
+
+                    if (isRequired) {
+                        cell.classList.add('required-day');
+                    }
+
+                    if (data && data.drugs && data.drugs[drug] && data.drugs[drug].checked) {
+                        cell.innerHTML = '<span class="check-mark">✓</span>';
+                        if (data.drugs[drug].time) {
+                            cell.innerHTML += `<br><span class="text-xs text-gray-500">${data.drugs[drug].time}</span>`;
+                        }
+                    } else {
+                        cell.textContent = '-';
+                        cell.classList.add('text-gray-400');
+                    }
+
+                    tr.appendChild(cell);
+                });
+
+                // Blood test columns
+                const bloodTests = ['wbc', 'neutrophil', 'hemoglobin', 'platelet'];
+                bloodTests.forEach(test => {
+                    const cell = document.createElement('td');
+                    if (data && data.bloodTest && data.bloodTest[test]) {
+                        cell.textContent = data.bloodTest[test];
+                        cell.classList.add('font-medium');
+                    } else {
+                        cell.textContent = '-';
+                        cell.classList.add('text-gray-400');
+                    }
+                    tr.appendChild(cell);
+                });
+
+                // Notes column
+                const notesCell = document.createElement('td');
+                notesCell.className = 'text-left text-xs';
+                if (data && data.notes) {
+                    notesCell.textContent = data.notes.length > 30 ? data.notes.substring(0, 30) + '...' : data.notes;
+                } else {
+                    notesCell.textContent = '-';
+                    notesCell.classList.add('text-gray-400');
+                }
+                tr.appendChild(notesCell);
+
+                tbody.appendChild(tr);
+            }
         }
 
-        function goToDayDetail(day) {
+        function calculateStatistics() {
+            let recordedDays = 0;
+            let totalRequiredDrugs = 0;
+            let administeredDrugs = 0;
+
+            for (let day = 1; day <= TOTAL_DAYS; day++) {
+                const schedule = getDrugSchedule(day);
+                const data = getDayData(day);
+
+                // Strict validation - only count days with actual data
+                let hasData = false;
+                if (data) {
+                    const hasDrugs = data.drugs && (
+                        (data.drugs['6mp'] && data.drugs['6mp'].checked) ||
+                        (data.drugs.mtx && data.drugs.mtx.checked) ||
+                        (data.drugs.leucovorin && data.drugs.leucovorin.checked) ||
+                        (data.drugs.tit && data.drugs.tit.checked)
+                    );
+
+                    const hasBloodTest = data.bloodTest && (
+                        data.bloodTest.wbc ||
+                        data.bloodTest.neutrophil ||
+                        data.bloodTest.hemoglobin ||
+                        data.bloodTest.platelet
+                    );
+
+                    const hasNotes = data.notes && data.notes.trim().length > 0;
+
+                    hasData = hasDrugs || hasBloodTest || hasNotes;
+                }
+
+                if (hasData) recordedDays++;
+
+                // Calculate compliance for required drugs
+                const drugs = ['6mp', 'mtx', 'leucovorin', 'tit'];
+                drugs.forEach(drug => {
+                    if (schedule[drug]) {
+                        totalRequiredDrugs++;
+                        if (data && data.drugs && data.drugs[drug] && data.drugs[drug].checked) {
+                            administeredDrugs++;
+                        }
+                    }
+                });
+            }
+
+            const completionRate = Math.round((recordedDays / TOTAL_DAYS) * 100);
+            const compliance = totalRequiredDrugs > 0 ? Math.round((administeredDrugs / totalRequiredDrugs) * 100) : 0;
+            const remainingDays = TOTAL_DAYS - recordedDays;
+
+            document.getElementById('completedDays').textContent = recordedDays;
+            document.getElementById('completionRate').textContent = completionRate + '%';
+            document.getElementById('drugCompliance').textContent = compliance + '%';
+            document.getElementById('remainingDays').textContent = remainingDays;
+        }
+
+        function goToDay(day) {
             window.location.href = `consolidation-daily.html?day=${day}`;
         }
 
-        function refreshData() {
-            loadData();
-
-            const notification = document.createElement('div');
-            notification.className = 'fixed top-4 right-4 bg-green-50 border-l-4 border-green-500 text-green-800 p-4 rounded-lg shadow-lg z-50';
-            notification.innerHTML = `
-                <div class="flex items-center">
-                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                    </svg>
-                    資料已重新整理
-                </div>
-            `;
-            document.body.appendChild(notification);
-
-            setTimeout(() => {
-                notification.remove();
-            }, 2000);
-        }
-
-        window.addEventListener('load', loadData);
+        document.addEventListener('DOMContentLoaded', function() {
+            loadPatientInfo();
+            generateTable();
+            calculateStatistics();
+        });
     </script>
 </body>
 </html>
