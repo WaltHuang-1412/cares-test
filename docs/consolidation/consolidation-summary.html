@@ -398,7 +398,7 @@
         }
 
         function loadData() {
-            const savedPatient = localStorage.getItem('ball_patient_info');
+            const savedPatient = localStorage.getItem('consolidation_patient_info');
             if (savedPatient) {
                 const data = JSON.parse(savedPatient);
                 document.getElementById('displayPatientName').textContent = data.patientName || '-';
@@ -420,7 +420,7 @@
 
                 for (let day = startDay; day <= endDay; day++) {
                     const schedule = getDrugSchedule(day);
-                    const dayData = localStorage.getItem(`ball_day_${day}`);
+                    const dayData = localStorage.getItem(`consolidation_day_${day}`);
                     const data = dayData ? JSON.parse(dayData) : null;
 
                     // 更嚴格的判斷：檢查是否有實際填寫的資料
